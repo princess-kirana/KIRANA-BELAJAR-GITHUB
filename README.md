@@ -11,14 +11,13 @@ Link aplikasi: https://princess-kirana.github.io/KIRANA-BELAJAR-GITHUB/
 2. Add file -> Upload files: pilih index.html, manifest.json, sw.js, icon-192.png, icon-512.png, README.md. Commit changes.
 3. Settings -> Pages -> Deploy from a branch -> main, / (root) -> Save.
 
-## Cara 2: pakai ZIP lewat workflow Ekstrak ZIP
-1. Add file -> Create new file. Ketik nama: .github/workflows/ekstrak-zip.yml, tempel isi ekstrak-zip.yml, Commit.
-2. Add file -> Create new file. Ketik nama: upload/.gitkeep, Commit.
-3. Buka folder upload -> Add file -> Upload files -> pilih kirana-belajar-v01.zip -> Commit.
-4. Settings -> Actions -> General -> Workflow permissions: pilih Read and write, Save.
-5. Tab Actions -> Ekstrak ZIP -> Run workflow. Isi zip: upload/kirana-belajar-v01.zip, tujuan: . (titik) agar file masuk folder utama.
-6. Aktifkan Pages seperti Cara 1.
-Catatan: workflow tidak bisa memasukkan folder .github/workflows dari ZIP, jadi file workflow dibuat manual.
+## Cara 2: pakai ZIP lewat workflow Ekstrak ZIP (manual)
+1. Add file -> Create new file. Ketik nama persis: .github/workflows/ekstrak-zip.yml, tempel isi ekstrak-zip.yml, Commit.
+2. Settings -> Actions -> General -> Workflow permissions: pilih Read and write, Save.
+3. Add file -> Upload files -> pilih kirana-belajar-v01.zip (di folder utama repo) -> Commit.
+4. Tab Actions -> Ekstrak ZIP -> Run workflow. Isi zip: kirana-belajar-v01.zip, tujuan: . (titik) agar file masuk folder utama. Klik Run workflow.
+5. Tunggu hijau, lalu aktifkan Pages seperti Cara 1.
+Catatan: workflow tidak bisa memasukkan folder .github/workflows dari ZIP, jadi file workflow dibuat manual (langkah 1).
 
 ## Catatan
 - Sinkronisasi GitHub dan Backup Gambar hanya jalan dari GitHub Pages. Token disimpan hanya di memori halaman.
