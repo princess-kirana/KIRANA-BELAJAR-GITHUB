@@ -1,0 +1,33 @@
+name: Ekstrak ZIP
+on:
+  workflow_dispatch:
+    inputs:
+      zip:
+        description: 'Nama file ZIP di folder utama, contoh kirana-belajar-v01.zip'
+        required: true
+        default: 'kirana-belajar-v01.zip'
+      tujuan:
+        description: 'Folder tujuan (titik = folder utama, atau hasil)'
+        required: true
+        default: '.'
+permissions:
+  contents: write
+jobs:
+  ekstrak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak
+        env:
+          ZIP: ${{ inputs.zip }}
+          TUJUAN: ${{ inputs.tujuan }}
+        run: |
+          mkdir -p "$TUJUAN"
+          unzip -o "$ZIP" -d "$TUJUAN"
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Ekstrak ZIP' || echo 'Tidak ada perubahan'
+          git push
